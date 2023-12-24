@@ -20,6 +20,7 @@ Welcome to SoonMonoCleanStore, an exemplary e-commerce backend API. SoonMonoClea
 Before you begin, ensure you have the following prerequisites installed on your system:
 
 - [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0)
+- [MySQL](https://www.mysql.com/) (for database)
 
 ## Installation
 
@@ -33,11 +34,16 @@ Follow these steps to set up and run SoonMonoCleanStore on your local machine:
 
 ## Database Configuration
 
-Before running the SoonMonoCleanStore application, you need to configure the database connection. Follow these steps:
-
-1. Open the `appsettings.json` file in the 'SoonMonoCleanStore' project.
+Before running the SoonMonoCleanStore application, you need to set the database. Follow these steps:
+0. Make sure mysql is installed
+1. Run all db script provided at folder MySql in MySql which can be found at ~\SoonMonoCleanStore\Persistance\DatabaseScript\MySQL.
 
 2. Update the `ConnectionStrings` section with your database connection information.
+
+3. Open the `appsettings.json` file in the 'SoonMonoCleanStore' project.
+
+4. Update the `ConnectionStrings` section with your database connection information.
+
 
 
 ## Architecture
@@ -59,9 +65,6 @@ The Presentation Layer in SoonMonoCleanStore is responsible for handling user in
 Key responsibilities of the Presentation Layer include:
 
 - Handling HTTP requests and responses: The API controllers in the 'SoonMonoCleanStore.API' project serve as the entry points for external clients, handling HTTP requests and returning appropriate responses.
-- Serialization and Deserialization: Converting data between JSON or XML formats and .NET objects is managed in this layer using libraries like Newtonsoft.Json.
-- Authentication and Authorization: Implementing authentication mechanisms, user identity management, and access control are part of the Presentation Layer's responsibilities.
-- Input Validation: Ensuring that incoming data from clients is validated and sanitized to prevent security vulnerabilities.
 - API Documentation: Generating and maintaining documentation for API endpoints, often using tools like Swagger, to make the API accessible to developers.
 
 The Presentation Layer is essential for creating a user-friendly and secure interface to interact with the core features provided by the vertical slices. It acts as a bridge between the user or external systems and the underlying application logic.
