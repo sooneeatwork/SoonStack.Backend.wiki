@@ -58,7 +58,7 @@ Vertical slices are the fundamental organizational concept of SoonMonoCleanStore
 - **Flexibility**: While most slices follow the Clean Architecture principles, vertical slices provide flexibility. Not all slices need to implement Clean Architecture; some can have their own design based on the scenario, allowing for adaptation to specific requirements.
 
 - **Clarity**: The architecture 'screams' the intent of the application, with each slice representing a clear and distinct functionality.
-## Presentation Layer
+### Presentation Layer
 The Presentation Layer in SoonMonoCleanStore is responsible for handling user interfaces and interactions. It's the outermost layer and is designed to present data to users and receive user inputs. While the core of the application's business logic resides in the lower layers, the Presentation Layer ensures a user-friendly experience.
 
 Key responsibilities of the Presentation Layer include:
