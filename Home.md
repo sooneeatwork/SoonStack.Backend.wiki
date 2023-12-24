@@ -21,7 +21,7 @@ Before you begin, ensure you have the following prerequisites installed on your 
 - [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0)
 - [MySQL](https://www.mysql.com/) (for database)
 
-## 2. Installation
+###2. Installation
 
 Follow these steps to set up and run SoonMonoCleanStore on your local machine:
 
@@ -31,7 +31,7 @@ Follow these steps to set up and run SoonMonoCleanStore on your local machine:
    git clone https://github.com/yourusername/SoonMonoCleanStore.git
    cd SoonMonoCleanStore
 
-## Database Configuration
+### Database Configuration
 
 Before running the SoonMonoCleanStore application, you need to set the database. Follow these steps:
 0. Make sure mysql is installed
@@ -45,7 +45,7 @@ Before running the SoonMonoCleanStore application, you need to set the database.
 
 
 
-## 3. Architecture
+### 3. Architecture
 ![Architecture diagram](https://github.com/sooneeatwork/SoonStack.Backend/blob/master/SoonMonoCleanStore/Docs/architecture.png)
 ### Vertical Slices
 
