@@ -3,15 +3,14 @@
 Welcome to the wiki page for **SoonMonoCleanStore**. This document serves as a comprehensive guide to the project, covering various aspects including setup, usage, architecture, and contribution guidelines.
 
 ## Table of Contents
-- [Getting Started](#getting-started)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Architecture](#architecture)
-- [Contributing](#contributing)
-- [FAQ](#faq)
-- [Contact](#contact)
+- [1. Getting Started](#getting-started)
+- [2. Installation](#installation)
+- [3. Architecture](#architecture)
+- [4. Contributing](#contributing)
+- [5. FAQ](#faq)
+- [6. Contact](#contact)
 
-## Getting Started
+## 1. Getting Started
 
 Welcome to SoonMonoCleanStore, an exemplary e-commerce backend API. SoonMonoCleanStore is designed to provide a clear architectural structure that combines Clean Architecture principles, the concept of vertical slices, and 'Screaming Architecture' to achieve modularity and scalability.
 
@@ -22,7 +21,7 @@ Before you begin, ensure you have the following prerequisites installed on your 
 - [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0)
 - [MySQL](https://www.mysql.com/) (for database)
 
-## Installation
+## 2. Installation
 
 Follow these steps to set up and run SoonMonoCleanStore on your local machine:
 
@@ -46,7 +45,7 @@ Before running the SoonMonoCleanStore application, you need to set the database.
 
 
 
-## Architecture
+## 3. Architecture
 ![Architecture diagram](https://github.com/sooneeatwork/SoonStack.Backend/blob/master/SoonMonoCleanStore/Docs/architecture.png)
 ### Vertical Slices
 
@@ -141,11 +140,11 @@ To add a new module or feature to SoonMonoCleanStore, follow these steps:
 
 By following these steps, you can seamlessly integrate new modules into SoonMonoCleanStore while maintaining architectural consistency and modularity.
 
-## Conclusion
+## 4. Conclusion
 
 SoonMonoCleanStore's architectural design, driven by vertical slices and Clean Architecture principles, offers a scalable, maintainable, and intuitively organized backend API. The 'Screaming Architecture' ensures that the purpose and functionality of the application are immediately apparent, making it easy to manage and expand.
 
-## Contributing
+## 5. Contributing
 
 If you wish to contribute to SoonMonoCleanStore, please follow these guidelines:
 
