@@ -31,7 +31,7 @@ Follow these steps to set up and run SoonMonoCleanStore on your local machine:
    git clone https://github.com/yourusername/SoonMonoCleanStore.git
    cd SoonMonoCleanStore
 
-### Database Configuration
+###Database Configuration
 
 Before running the SoonMonoCleanStore application, you need to set the database. Follow these steps:
 0. Make sure mysql is installed
