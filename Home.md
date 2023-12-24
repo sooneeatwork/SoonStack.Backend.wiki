@@ -1,8 +1,6 @@
-Welcome to the SoonStack.Backend wiki!
+# Welcome to the SoonMonoCleanStore Wiki!
 
-# Project Name - Wiki
-
-Welcome to the wiki page for *Project Name*. This document serves as a comprehensive guide to the project, covering various aspects including setup, usage, architecture, and contribution guidelines.
+Welcome to the wiki page for **SoonMonoCleanStore**. This document serves as a comprehensive guide to the project, covering various aspects including setup, usage, architecture, and contribution guidelines.
 
 ## Table of Contents
 - [Getting Started](#getting-started)
@@ -13,63 +11,106 @@ Welcome to the wiki page for *Project Name*. This document serves as a comprehen
 - [FAQ](#faq)
 - [Contact](#contact)
 
-# Project Name - Wiki
-This is the title of your wiki page. Replace "Project Name" with the actual name of your project.
-
-Welcome Section
-A brief introduction to the wiki. It sets the context for what this documentation covers.
-
-Table of Contents
-An organized list of links to different sections of the wiki page for easy navigation.
-
 ## Getting Started
-This section should introduce your project. Explain what it does, its main features, and its overall purpose. You should also list any prerequisites needed to use or contribute to the project, like software dependencies or environment setup.
+
+Welcome to SoonMonoCleanStore, an exemplary e-commerce backend API. SoonMonoCleanStore is designed to provide a clear architectural structure that combines Clean Architecture principles, the concept of vertical slices, and 'Screaming Architecture' to achieve modularity and scalability.
+
+### Prerequisites
+
+Before you begin, ensure you have the following prerequisites installed on your system:
+
+- [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0)
 
 ## Installation
-Here, provide step-by-step instructions on how to set up your project. This could include:
 
-Cloning the repository.
-Installing necessary dependencies.
-Configuring the environment or software.
-Include code snippets or commands where relevant to help users easily follow along.
+Follow these steps to set up and run SoonMonoCleanStore on your local machine:
 
+1. **Clone the Repository:**
+
+   ```bash
+   git clone https://github.com/yourusername/SoonMonoCleanStore.git
+   cd SoonMonoCleanStore
 ## Usage
-In this section, describe how to use your project after it's installed. This could involve:
+
+SoonMonoCleanStore is designed to be modular and easy to use. Each feature or module is organized as a vertical slice, providing clear separation and flexibility.
 
 ## Architecture
-# Architecture Overview of SoonMonoCleanStore
 
-The SoonMonoCleanStore is an exemplary e-commerce backend API designed with a clear architectural structure. It employs a combination of Clean Architecture principles, the concept of vertical slices, and 'Screaming Architecture' to achieve modularity, scalability, and an intuitive structure that makes adding new modules straightforward.
-	@@ -51,6 +12,16 @@ Vertical slices are the fundamental organizational concept of SoonMonoCleanStore
+### Vertical Slices
+
+Vertical slices are the fundamental organizational concept of SoonMonoCleanStore. Each vertical slice represents a specific feature or module of the application. This approach offers several advantages:
+
+- **Modularity**: Each slice encapsulates all necessary layers (Domain, Application, Infrastructure, and UI) related to a feature, making it easy to manage and extend.
+
+- **Independence**: Slices are independent of each other, reducing dependencies between features and allowing for isolated development and testing.
+
+- **Flexibility**: While most slices follow the Clean Architecture principles, vertical slices provide flexibility. Not all slices need to implement Clean Architecture; some can have their own design based on the scenario, allowing for adaptation to specific requirements.
 
 - **Clarity**: The architecture 'screams' the intent of the application, with each slice representing a clear and distinct functionality.
 
-## Clean Architecture in Each Vertical Slice
+### Clean Architecture in Each Vertical Slice
 
-Within each vertical slice, SoonMonoCleanStore adheres to the principles of Clean Architecture, providing a clear separation of concerns and responsibilities across layers.
-	@@ -77,13 +48,9 @@ The Infrastructure Layer in a vertical slice manages data access, integration wi
+Within each vertical slice, SoonMonoCleanStore adheres to the principles of Clean Architecture, providing a clear separation of concerns and responsibilities across layers. For example:
+
+#### Domain Layer
+
+The Domain Layer in each slice encapsulates the core business logic and rules specific to that feature. For instance, the `Customer` entity in the 'Customer' slice.
+
+- **Entities**: Domain entities, such as `Customer`, hold the business state and behavior, embodying the core business rules.
+
+#### Application Layer (Use Cases)
+
+The Application Layer within a slice houses specific business use cases and their corresponding handlers. For example, the 'Customer' slice has `CustomerSlices.UseCases`.
+
+- **Use Cases**: Each feature defines its use cases and handlers, implementing business logic unique to that slice.
+
+- **MediatR and CQRS**: SoonMonoCleanStore utilizes MediatR for command and query handling, ensuring a clean separation of responsibilities.
+
+#### Infrastructure Layer
+
+The Infrastructure Layer in a vertical slice manages data access, integration with external services, and other technical details related to that feature.
+
+- **Repositories**: Repositories, such as `CustomerSlices.Repository`, handle data access and mapping between domain and database models.
 
 - **Dependency Injection**: The Infrastructure Layer employs Dependency Injection to provide essential services to other layers.
 
-### Persistence Layer (`DapperPersistence`)
+### Shared Components
 
-Underneath the Infrastructure Layer, the `DapperPersistence` project offers common CRUD operations and manages database queries using Dapper and SqlKata.
+Certain components are shared by all vertical slices, promoting code reuse and consistency:
 
-### Cross-Cutting Concerns
+- **Infrastructure**: The 'Infrastructure' project provides a set of common functionalities, services, and configurations used across all slices.
 
-Shared functionalities and object mapping are centralized in the 'Infrastructure.Mapper' and 'SharedKernel' projects. These shared components enhance consistency and reusability throughout the application.
+- **DapperPersistence**: The 'DapperPersistence' project handles data access, CRUD operations, and database queries using Dapper and SqlKata. It's shared among all slices for database interactions.
 
-## Adding New Modules
+- **SharedKernel**: The 'SharedKernel' project contains shared code, domain objects, utility functions, and module service interfaces that are common across multiple slices.
 
-	@@ -93,28 +60,13 @@ To add a new module or feature to SoonMonoCleanStore, follow these steps:
+### Module Services
 
-2. **Implement Clean Architecture**: Within the new slice, adhere to Clean Architecture principles, separating concerns across layers as described above.
+To facilitate inter-slice communication and shared functionalities, SoonMonoCleanStore introduces module services. These services allow one slice to interact with another slice's functionality through well-defined interfaces. Here is an example of a module service:
+
+#### ProductCommandService
+
+The 'ProductCommandService' is responsible for providing product-related commands and functionalities to other slices. It implements the 'IProductCommandServices' interface defined in the 'SharedKernel' project. Here are some of its key responsibilities:
+
+- **GetProductStockCount**: Retrieves the stock count of a product by its ID.
+
+- **UpdateProductStockCount**: Updates the stock count of multiple products based on a dictionary of product IDs and purchased quantities. It utilizes the 'DapperPersistence' project to execute a stored procedure for bulk updates.
+
+This module service enables slices that require product-related operations to interact seamlessly with the 'Product' slice's functionality.
+
+### Adding New Modules
+
+To add a new module or feature to SoonMonoCleanStore, follow these steps:
+
+1. **Create a New Vertical Slice**: Start by creating a new vertical slice for the feature. Each slice should have its own set of Domain, Application, Infrastructure, and UI layers.
+
+2. **Implement Clean Architecture (Optional)**: Within the new slice, adhere to Clean Architecture principles, separating concerns across layers as described above.
 
 3. **Integrate with Shared Kernel**: Utilize the 'SharedKernel' project for shared code and functionalities that are common across multiple slices.
 
 4. **Configure Dependency Injection**: In the Infrastructure Layer, configure dependency injection to provide services to other layers within the slice.
 
-5. **Extend 'DapperPersistence'**: If necessary, extend the `DapperPersistence` project to include data access specific to the new feature.
+5. **Extend 'DapperPersistence'**: If necessary, extend the DapperPersistence project to include data access specific to the new feature.
 
 By following these steps, you can seamlessly integrate new modules into SoonMonoCleanStore while maintaining architectural consistency and modularity.
 
@@ -77,15 +118,20 @@ By following these steps, you can seamlessly integrate new modules into SoonMono
 
 SoonMonoCleanStore's architectural design, driven by vertical slices and Clean Architecture principles, offers a scalable, maintainable, and intuitively organized backend API. The 'Screaming Architecture' ensures that the purpose and functionality of the application are immediately apparent, making it easy to manage and expand.
 
-
 ## Contributing
-Outline guidelines for how others can contribute to your project. This might include:
 
-How to submit bug reports or feature requests.
-The process for submitting pull requests.
-Coding standards or style guidelines contributors should follow.
+If you wish to contribute to SoonMonoCleanStore, please follow these guidelines:
+
+- **Bug Reports and Feature Requests**: Use the issue tracker to report bugs or request new features.
+
+- **Pull Requests**: Submit pull requests with clear descriptions and details of the changes made.
+
+- **Coding Standards**: Follow the coding standards and style guidelines outlined in the project.
+
 ## FAQ
+
 A section for Frequently Asked Questions. Here, you can address common queries or issues users might encounter.
 
 ## Contact
+
 Provide information on how users can reach out for support, ask questions, or provide feedback. This could be an email address, a link to your GitHub issue tracker, or a community forum.
