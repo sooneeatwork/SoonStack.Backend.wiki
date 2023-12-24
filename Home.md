@@ -47,7 +47,7 @@ Before running the SoonMonoCleanStore application, you need to set the database.
 
 
 ## Architecture
-
+![Architecture diagram](https://github.com/sooneeatwork/SoonStack.Backend/blob/master/SoonMonoCleanStore/Docs/architecture.png)
 ### Vertical Slices
 
 Vertical slices are the fundamental organizational concept of SoonMonoCleanStore. Each vertical slice represents a specific feature or module of the application. This approach offers several advantages:
