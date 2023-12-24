@@ -88,13 +88,14 @@ The Application Layer within a slice houses specific business use cases and thei
 
 - **MediatR and CQRS**: SoonMonoCleanStore utilizes MediatR for command and query handling, ensuring a clean separation of responsibilities.
 
-#### Infrastructure Layer
+#### Repository Layer
 
-The Infrastructure Layer in a vertical slice manages data access, integration with external services, and other technical details related to that feature.
+The Repository Layer in a vertical slice manages the creation of database queries needed to be sent over to the database via the DapperPersistence layer. The reason why we separate the database query execution from the database query building is because we want to have the flexibility of switching database access technology easily. One might prefer ADO.NET, EF Core, or SQLSugar framework. By separating it like this, the concern of how we communicate with the database is taken care of in another layer, which will be easy to change.
 
 - **Repositories**: Repositories, such as `CustomerSlices.Repository`, handle data access and mapping between domain and database models.
 
-- **Dependency Injection**: The Infrastructure Layer employs Dependency Injection to provide essential services to other layers.
+- **Dependency Injection**: The Infrastructure Layer employs .NET 6 Dependency Injection container to provide essential services to other layers.
+
 
 ### Shared Components
 
@@ -102,7 +103,7 @@ Certain components are shared by all vertical slices, promoting code reuse and c
 
 - **Infrastructure**: The 'Infrastructure' project provides a set of common functionalities, services, and configurations used across all slices.
 
-- **DapperPersistence**: The 'DapperPersistence' project handles data access, CRUD operations, and database queries using Dapper and SqlKata. It's shared among all slices for database interactions.
+- **DapperPersistence**: The 'DapperPersistence' project handles database query building, CRUD operations, and database queries using Dapper and SqlKata. It's shared among all slices for database interactions.
 
 - **SharedKernel**: The 'SharedKernel' project contains shared code, domain objects, utility functions, and module service interfaces that are common across multiple slices.
 
