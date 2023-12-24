@@ -1,6 +1,6 @@
 # Welcome to the SoonMonoCleanStore Wiki!
 
-Welcome to the wiki page for **SoonMonoCleanStore**. This document serves as a comprehensive guide to the project, covering various aspects including setup, usage, architecture, and contribution guidelines.
+Welcome to the wiki page for **SoonMonoCleanStore**. This document aims to serves as a comprehensive guide to the project, covering various aspects including setup, usage, architecture, and contribution guidelines. The content will be updated from time to time.
 
 ## Table of Contents
 - [1. Getting Started](#getting-started)
