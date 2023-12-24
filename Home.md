@@ -30,9 +30,15 @@ Follow these steps to set up and run SoonMonoCleanStore on your local machine:
    ```bash
    git clone https://github.com/yourusername/SoonMonoCleanStore.git
    cd SoonMonoCleanStore
-## Usage
 
-SoonMonoCleanStore is designed to be modular and easy to use. Each feature or module is organized as a vertical slice, providing clear separation and flexibility.
+## Database Configuration
+
+Before running the SoonMonoCleanStore application, you need to configure the database connection. Follow these steps:
+
+1. Open the `appsettings.json` file in the 'SoonMonoCleanStore' project.
+
+2. Update the `ConnectionStrings` section with your database connection information.
+
 
 ## Architecture
 
