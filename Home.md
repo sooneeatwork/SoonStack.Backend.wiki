@@ -132,12 +132,4 @@ If you wish to contribute to SoonMonoCleanStore, please follow these guidelines:
 
 - **Pull Requests**: Submit pull requests with clear descriptions and details of the changes made.
 
-- **Coding Standards**: Follow the coding standards and style guidelines outlined in the project.
 
-## FAQ
-
-A section for Frequently Asked Questions. Here, you can address common queries or issues users might encounter.
-
-## Contact
-
-Provide information on how users can reach out for support, ask questions, or provide feedback. This could be an email address, a link to your GitHub issue tracker, or a community forum.
