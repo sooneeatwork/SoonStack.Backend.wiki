@@ -88,6 +88,10 @@ The Application Layer within a slice houses specific business use cases and thei
 
 - **MediatR and CQRS**: SoonMonoCleanStore utilizes MediatR for command and query handling, ensuring a clean separation of responsibilities.
 
+- **CQRS (Command Query Responsibility Segregation)**: CQRS is a design pattern used to separate the operations that read data (queries) from the operations that update data (commands). In SoonMonoCleanStore, CQRS is employed to enhance the separation of concerns between reading and writing operations. This separation allows for optimizing the read and write sides independently, leading to improved performance and scalability.
+
+
+
 #### Repository Layer
 
 The Repository Layer in a vertical slice manages the creation of database queries needed to be sent over to the database via the DapperPersistence layer. The reason why we separate the database query execution from the database query building is because we want to have the flexibility of switching database access technology easily. One might prefer ADO.NET, EF Core, or SQLSugar framework. By separating it like this, the concern of how we communicate with the database is taken care of in another layer, which will be easy to change.
